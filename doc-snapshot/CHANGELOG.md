@@ -50,3 +50,7 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 - multi-agent/subagents: NEW new (+729 / -0)
 - auth: NEW new (+329 / -0)
 - sidebar: baseline saved (55 pages)
+
+## 2026-12-11 (webmcp)
+
+- webmcp: HIGH code, structure (+144 / -75)
