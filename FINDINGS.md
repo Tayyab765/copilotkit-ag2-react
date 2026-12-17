@@ -24,6 +24,7 @@ None confirmed yet.
 - **#12** Headless Threads: `server.ts` uses `agent` and `verifyAppSession` without defining them. Threads Drawer: the Intelligence runtime setup is never shown.
 - **#13** Shared code gaps on frontend-only pages (same snippets on every framework): Chat controls `analytics`, WebMCP `searchOrders`, Adopt from A2UI `Airport` / `Arrow`, Surfaces `Product` / `ProductRow`, State and actions `Cart`, Markdown `.my-link` / `.my-heading` styles, Slots placeholder components are never defined.
 - **#14** Next.js logs `require('node:crypto').randomUUID()` "unstable value in a Client Component" from `CopilotKitProvider` on every route.
+- **#16** Open, close, and feedback: `<CopilotSidebar defaultOpen={false} />` does not stay closed: the sidebar renders closed, then opens itself about 1 s after load (two probes, `@copilotkit/react-core` 1.93.0). The page's controlled `open` / `onOpenChange` keeps it closed, and the open/close buttons and thumbs feedback work.
 
 ## Build-only
 
