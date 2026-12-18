@@ -6,4 +6,6 @@ export const harnessAgents: Record<string, HttpAgent> = {
   "tool-rendering": new HttpAgent({ url: "http://localhost:8173/tool-rendering" }), // generative-ui/tool-rendering (per-tool)
   "tool-rendering-default-catchall": new HttpAgent({ url: "http://localhost:8173/tool-rendering" }), // same page, default catch-all
   "tool-rendering-custom-catchall": new HttpAgent({ url: "http://localhost:8173/tool-rendering" }), // same page, custom catch-all
+  "json-render": new HttpAgent({ url: "http://localhost:8173/json-render" }), // generative-ui/json-render
+  hashbrown: new HttpAgent({ url: "http://localhost:8173/hashbrown" }), // generative-ui/hashbrown
 };

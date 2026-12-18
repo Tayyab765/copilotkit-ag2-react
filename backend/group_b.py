@@ -9,6 +9,8 @@ serve(app, "group_b", "/tool-based", "src.agents.chart_agent", "chart_stream")  
 serve(app, "group_b", "/tool-rendering", "src.agents.agent", "stream")  # Tool Call Rendering
 mount(app, "group_b", "/a2ui", "pages.a2ui.server", "app")  # A2UI: A2UIServer, AG-UI endpoint at POST /
 mount(app, "group_b", "/declarative-gen-ui", "pages.a2ui_dynamic.agent", "app")  # Dynamic Schema A2UI
+serve(app, "group_b", "/json-render", "pages.json_render.agent", "stream")  # ADDED: JSON Render (page gives no AG2 agent)
+serve(app, "group_b", "/hashbrown", "pages.hashbrown.agent", "stream")  # ADDED: Hashbrown (page gives no AG2 agent)
 # Code-tab agents, mounted at the paths the Code-tab routes call (`${AGENT_URL}/<path>/`):
 serve(app, "group_b", "/headless-complete/", "stand_in", "stream")  # ADDED: headless-complete shares the MCP Apps runtime; stand-in agent
 mount(app, "group_b", "/a2ui-fixed-schema", "src.agents.a2ui_fixed", "a2ui_fixed_app")
