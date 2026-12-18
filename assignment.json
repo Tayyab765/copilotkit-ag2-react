@@ -198,10 +198,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Note: the page says Not available for AG2 yet, no AG2 code to test."
+    "Note: the page says Not available for AG2 yet, but its snippets are frontend-only; the AG2 agent is ADDED (quickstart pattern + the page's own reasoning-summary hint). Header, content and render-prop variants render the reasoning card (two probes)."
    ],
    "links": []
   },

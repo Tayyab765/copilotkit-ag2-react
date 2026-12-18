@@ -16,3 +16,6 @@ for _name in [
 
 # Frontend Tools page: its own src/agents/chart_agent.py.
 serve(app, "group_a", "/frontend_tools", "src.agents.chart_agent", "chart_stream")
+
+# ADDED: Reasoning Messages page gives no AG2 agent: pages/reasoning/agent.py (reasoning summary on).
+serve(app, "group_a", "/reasoning", "pages.reasoning.agent", "stream")

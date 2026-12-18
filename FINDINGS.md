@@ -20,12 +20,13 @@ None confirmed yet.
 - **#8** HITL Overview: `agent.py`'s prompt names the frontend tool `offerOptions`, the page's demo registers `book_call`; the interrupt step shows `tools.py` but no agent for `save_favorite_city`, and its `Page()` ends in `// ...`.
 - **#9** Governed Action Approval UI: the only agent shown is LangGraph Python (interrupt path); no page or provider is shown.
 - **#10** Dead links: `/ag2/human-in-the-loop/useInterrupt` (Governed actions), `/ag2/shared-state/streaming` (Shared State, Render agent state, Agent Read-Only Context, Sub-agents), and the HITL Overview's `/human-in-the-loop/useInterrupt` and `/human-in-the-loop/headless`.
-- **#11** Reasoning, Reasoning Messages: "Not available for AG2 yet" (no AG2 code to test).
+- **#11** Reasoning: "Not available for AG2 yet" (no AG2 code to test).
 - **#12** Headless Threads: `server.ts` uses `agent` and `verifyAppSession` without defining them. Threads Drawer: the Intelligence runtime setup is never shown.
 - **#13** Shared code gaps on frontend-only pages (same snippets on every framework): Chat controls `analytics`, WebMCP `searchOrders`, Adopt from A2UI `Airport` / `Arrow`, Surfaces `Product` / `ProductRow`, State and actions `Cart`, Markdown `.my-link` / `.my-heading` styles, Slots placeholder components are never defined.
 - **#14** Next.js logs `require('node:crypto').randomUUID()` "unstable value in a Client Component" from `CopilotKitProvider` on every route.
 - **#16** Open, close, and feedback: `<CopilotSidebar defaultOpen={false} />` does not stay closed: the sidebar renders closed, then opens itself about 1 s after load (two probes, `@copilotkit/react-core` 1.93.0). The page's controlled `open` / `onOpenChange` keeps it closed, and the open/close buttons and thumbs feedback work.
 - **#17** JSON Render / Hashbrown: "Not available for AG2 yet"; the frontend excerpts are framework-neutral and work, but `catalog.ts`, `registry.tsx`, `parseSpec`, `HashBrownDashboard`, the UI kit and an AG2 agent are never shown (all `ADDED:`; the agents are quickstart-pattern AG2 agents prompted for the documented output).
+- **#18** Reasoning Messages: "Not available for AG2 yet", and no AG2 agent is shown; the frontend snippets work with a quickstart-pattern AG2 agent given the page's own hint `reasoning: { effort: "high", summary: "auto" }` (`ADDED:`; AG2 sends the summary in one piece, so the label reads "Thought for a few seconds"). The default sample and the "Fully Custom" `ReasoningBlock` code are never shown; Custom Content has no imports; Custom Header spreads the documented `elapsedSeconds` onto `<button>` (React unknown-prop warning).
 
 ## Build-only
 

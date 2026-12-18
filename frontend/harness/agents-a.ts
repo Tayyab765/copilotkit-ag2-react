@@ -16,4 +16,5 @@ export const harnessAgents: Record<string, HttpAgent> = {
   "my-agent": at("multimodal-demo"), // multimodal-attachments
   frontend_tools: at("frontend_tools"), // frontend-tools
   programmatic_control: at("programmatic_control"), // programmatic-control
+  reasoning: at("reasoning"), // custom-look-and-feel/reasoning-messages
 };

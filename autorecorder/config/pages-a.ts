@@ -60,6 +60,14 @@ export const PAGES_A = [
     prompt: 'Reply with a markdown h2 heading and a link to https://react.dev',
   },
   {
+    id: 'reasoning-messages', name: 'Custom Look and Feel - Reasoning Messages', videoName: 'ReasoningMessages',
+    docPath: 'custom-look-and-feel/reasoning-messages', route: 'custom-look-and-feel/reasoning-messages/header',
+    ideFile: 'frontend/app/custom-look-and-feel/reasoning-messages/header/page.tsx', startLine: 1, endLine: 38,
+    extraTabs: [{ filePath: 'backend/pages/reasoning/agent.py', startLine: 1, endLine: 19 }],
+    prompt: 'A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?',
+    timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
+  },
+  {
     id: 'headless-ui', name: 'Custom Look and Feel - Headless UI', videoName: 'HeadlessUI',
     docPath: 'custom-look-and-feel/headless-ui', route: 'headless-simple',
     ideFile: 'frontend/app/headless-simple/chat.tsx', startLine: 1, endLine: 117,
