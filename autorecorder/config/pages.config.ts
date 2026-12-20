@@ -20,12 +20,12 @@ export const SKIP_RECORDING: Record<string, string> = {};
 export const PAGES = definePages([
   {
     id: 'quickstart', name: 'Quickstart', videoName: 'Quickstart',
-    docPath: 'quickstart', route: '',
+    docPath: 'quickstart', route: 'quickstart', // HARNESS: the doc's app/page.tsx is app/quickstart/page.tsx; / is the harness landing page
     ideFile: 'backend/run_ag_ui.py', startLine: 1, endLine: 27,
     extraTabs: [
       { filePath: 'frontend/app/api/copilotkit/route.ts', startLine: 1, endLine: 31 },
       { filePath: 'frontend/app/layout.tsx', startLine: 1, endLine: 17 },
-      { filePath: 'frontend/app/page.tsx', startLine: 1, endLine: 12 },
+      { filePath: 'frontend/app/quickstart/page.tsx', startLine: 1, endLine: 12 },
     ],
     prompt: 'Tell me in one sentence what you can help me with.',
   },
