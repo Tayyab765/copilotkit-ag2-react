@@ -12,7 +12,7 @@ Bidirectional shared state between the UI and the agent — both sides read and 
 
 Edit your preferences in the sidebar first, then try:
 
-- "Say hi and introduce yourself."
+- "What is my name and which language I am using?"
 - "Remember that I prefer morning meetings and that I don't eat dairy."
 - "Suggest a weekend plan based on my interests."
 
