@@ -909,23 +909,25 @@
    "id": "shared-state",
    "label": "Shared State",
    "group": "Shared state",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/ag2/shared-state",
    "route": "/shared-state-read-write",
-   "prompt": "What is my name and which language do I prefer? Also add a note that I love hiking.",
+   "prompt": "What is my name? Also add a note that I love hiking.",
    "notes": [],
-   "findings": [],
+   "findings": [
+    19
+   ],
    "files": [
     {
      "path": "backend/pages/shared_state/agent.py",
      "startLine": 1,
-     "endLine": 42
+     "endLine": 58
     },
     {
      "path": "frontend/app/shared-state-read-write/page.tsx",
-     "startLine": 40,
-     "endLine": 70
+     "startLine": 34,
+     "endLine": 75
     }
    ]
   },

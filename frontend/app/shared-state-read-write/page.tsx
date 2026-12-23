@@ -1,43 +1,39 @@
-"use client";
+"use client"; // ADDED: the page shows only excerpts of page.tsx; imports, types and the layout are not in the doc.
 
-import React, { useEffect } from "react";
+import { useState } from "react";
 import {
   CopilotKit,
+  CopilotSidebar,
   useAgent,
   UseAgentUpdate,
+  useCopilotKit,
 } from "@copilotkit/react-core/v2";
 
-import { Preferences } from "./preferences-card";
-import { DemoLayout } from "./demo-layout";
-import { useSharedStateReadWriteSuggestions } from "./suggestions";
+import { NotesCard } from "./notes-card";
+import { PreferencesCard, Preferences } from "./preferences-card"; // ADDED: helper, not in the doc
 
+// ADDED: default values and the state type the snippets use without defining.
 const INITIAL_PREFERENCES: Preferences = {
   name: "",
   tone: "casual",
-  language: "English",
   interests: [],
 };
-
-// Shape of the bidirectional shared state.
-// - `preferences` is WRITTEN by the UI via agent.setState().
-// - `notes` is WRITTEN by the agent via its `set_notes` tool and READ
-//   by the UI via useAgent().
 interface RWAgentState {
   preferences: Preferences;
   notes: string[];
 }
 
-export default function SharedStateReadWriteDemo() {
+export default function Page() {
+  // CHANGED: provider wiring, with the agent id the doc's useAgent snippet names.
   return (
     <CopilotKit runtimeUrl="/api/copilotkit" agent="shared-state-read-write">
-      <DemoContent />
+      <SharedState />
     </CopilotKit>
   );
 }
 
-function DemoContent() {
-  // @region[use-agent]
-  // @region[use-agent-read]
+function SharedState() {
+  // Doc: "Reading agent state" page.tsx, verbatim.
   // Subscribe the component to agent state changes. Any time the agent
   // mutates its state (e.g. via its `set_notes` tool) this hook fires,
   // we re-render, and the sidebar panels reflect the new values.
@@ -45,29 +41,13 @@ function DemoContent() {
     agentId: "shared-state-read-write",
     updates: [UseAgentUpdate.OnStateChanged],
   });
-  // @endregion[use-agent-read]
-  // @endregion[use-agent]
 
-  useSharedStateReadWriteSuggestions();
-
+  // ADDED: the snippets below read `notes` and `preferences` without defining them.
   const agentState = agent.state as RWAgentState | undefined;
   const preferences = agentState?.preferences ?? INITIAL_PREFERENCES;
   const notes = agentState?.notes ?? [];
 
-  // Seed initial preferences + empty notes into agent state once, so the
-  // agent has something to read on the very first turn.
-  useEffect(() => {
-    if (!agentState?.preferences) {
-      agent.setState({
-        preferences: INITIAL_PREFERENCES,
-        notes: [],
-      } as RWAgentState);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // @region[set-state]
-  // @region[use-agent-write]
+  // Doc: "Writing agent state" page.tsx, verbatim.
   // WRITE: every edit in the sidebar goes straight into agent state.
   // On the agent's next turn, `PreferencesInjectorMiddleware` reads this
   // back out of state and adds it to the system prompt — so the UI's
@@ -78,20 +58,47 @@ function DemoContent() {
       notes, // preserve what the agent has written
     } as RWAgentState);
   };
-  // @endregion[use-agent-write]
-  // @endregion[set-state]
 
-  // WRITE: let the user clear the agent-authored notes from the UI.
-  const handleClearNotes = () => {
-    agent.setState({ preferences, notes: [] } as RWAgentState);
+  // Doc: "Writing agent state", run the agent right away, verbatim (in an ADDED function).
+  const { copilotkit } = useCopilotKit();
+  const updateLanguage = async (newLanguage: string) => {
+    agent.setState({ language: newLanguage });
+    agent.addMessage({
+      id: crypto.randomUUID(),
+      role: "user",
+      content: `the language has been updated to ${newLanguage}`,
+    });
+    await copilotkit.runAgent({ agent });
   };
 
+  // ADDED: layout, a language field for the snippet above, and the raw agent state.
+  const [language, setLanguage] = useState("spanish");
   return (
-    <DemoLayout
-      preferences={preferences}
-      notes={notes}
-      onPreferencesChange={handlePreferencesChange}
-      onClearNotes={handleClearNotes}
-    />
+    <main className="mx-auto max-w-3xl space-y-6 p-6">
+      <div className="flex gap-2">
+        <input
+          data-testid="language-input"
+          className="rounded border px-2 py-1"
+          value={language}
+          onChange={(e) => setLanguage(e.target.value)}
+        />
+        <button
+          data-testid="language-update"
+          className="rounded border px-3 py-1"
+          onClick={() => updateLanguage(language)}
+        >
+          Update language
+        </button>
+      </div>
+      <pre data-testid="agent-state" className="rounded border p-3 text-xs">
+        {JSON.stringify(agent.state, null, 2)}
+      </pre>
+      <PreferencesCard value={preferences} onChange={handlePreferencesChange} />
+      <NotesCard
+        notes={notes}
+        onClear={() => agent.setState({ preferences, notes: [] })}
+      />
+      <CopilotSidebar agentId="shared-state-read-write" defaultOpen={true} />
+    </main>
   );
 }

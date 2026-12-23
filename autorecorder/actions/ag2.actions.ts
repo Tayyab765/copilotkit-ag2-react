@@ -460,14 +460,21 @@ function scripted(steps: Step[]): PageActionHandler {
   };
 }
 export const SCRIPTED: Record<string, PageActionHandler> = {
-  // Shared State (read and write): the UI writes the preferences (language Spanish, a name), the
-  // agent reads them back (answers with the name, in Spanish).
+  // Shared State, each documented direction checked on the page itself: the setState + runAgent
+  // snippet gets a reply; the agent's set_language and long_running_task show up in agent.state;
+  // preferences the UI wrote steer the agent; agent-written notes reach NotesCard.
   'shared-state': scripted([
-    { select: '[data-testid="pref-language"]', value: 'Spanish' },
+    { clickSel: '[data-testid="language-update"]', holdMs: 1000 },
+    { waitSel: '[data-testid="copilot-assistant-message"]', why: 'The agent never replied to the language update' },
+    { holdMs: 3000 },
+    { prompt: 'Switch the language to French.' },
+    { waitSel: '[data-testid="agent-state"]:has-text("\\"language\\": \\"french\\"")', why: 'set_language never reached agent.state in the UI', timeoutMs: 30000 },
+    { prompt: 'Run the long running task.' },
+    { waitSel: '[data-testid="agent-state"]:has-text("\\"progress\\": 2")', why: 'long_running_task progress never reached agent.state in the UI', timeoutMs: 30000 },
     { fill: '[data-testid="pref-name"]', text: 'Sara' },
-    { prompt: 'What is my name and which language do I prefer? Also add a note that I love hiking.' },
-    // No note check: the doc's AG2 agent has only set_language (no notes tool), so the Notes card
-    // can stay empty. The reply (name, Spanish) is what this page shows.
+    { prompt: 'What is my name? Also add a note that I love hiking.' },
+    { waitSel: '[data-testid="copilot-assistant-message"]:has-text("Sara")', why: 'The preferences written with setState never reached the agent', timeoutMs: 30000 },
+    { waitSel: '[data-testid="note-item"]', why: 'The agent never wrote a note to shared state', timeoutMs: 30000 },
     { holdMs: 8000 },
   ]),
   // HITL (useHumanInTheLoop): the time picker renders in the chat, a slot is picked, the agent continues.

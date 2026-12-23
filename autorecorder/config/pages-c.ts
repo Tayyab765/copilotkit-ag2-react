@@ -6,9 +6,9 @@ export const PAGES_C = [
   {
     id: 'shared-state', name: 'Shared State - read and write', videoName: 'SharedState',
     docPath: 'shared-state', route: 'shared-state-read-write',
-    ideFile: 'backend/pages/shared_state/agent.py', startLine: 1, endLine: 42,
-    extraTabs: [{ filePath: 'frontend/app/shared-state-read-write/page.tsx', startLine: 40, endLine: 70 }],
-    prompt: 'What is my name and which language do I prefer? Also add a note that I love hiking.',
+    ideFile: 'backend/pages/shared_state/agent.py', startLine: 1, endLine: 58,
+    extraTabs: [{ filePath: 'frontend/app/shared-state-read-write/page.tsx', startLine: 34, endLine: 75 }],
+    prompt: 'What is my name? Also add a note that I love hiking.',
     waitAfterPromptMs: 20000,
   },
   {

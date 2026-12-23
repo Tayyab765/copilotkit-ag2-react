@@ -657,14 +657,11 @@
    "child": false,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "links": [
-    {
-     "clip": "AG2-react-36-SharedState",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    19
+   ],
+   "links": []
   },
   {
    "id": "rendering-in-app",

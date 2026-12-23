@@ -6,7 +6,12 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/cl
 
 ## Dev blockers
 
-None confirmed yet.
+### [Shared State](https://docs.copilotkit.ai/ag2/shared-state)
+
+**#19** The page's UI code and its AG2 agent are two different demos: the agent never sees the preferences the UI writes, and it has no way to write the notes the UI shows.
+- **Doc:** the `page.tsx` and `notes-card.tsx` snippets say "On the agent's next turn, `PreferencesInjectorMiddleware` reads this back out of state and adds it to the system prompt — so the UI's writes visibly steer the model" and "The agent writes here via its `set_notes` tool". The page's only AG2 agent (`agent.py`) has one tool, `set_language`, and neither of those; `AGUIStream` puts the state in `context.variables`, which the model is not shown.
+- **Result:** no error is shown. With the name set to `Sara` in the UI, "What is my name? Also add a note that I love hiking." gets "I don't know your name yet", and the Agent Scratch pad stays empty (two probes, the same each time). Making it work needs a notes tool and a prompt that reads the preferences, both guesswork.
+- **Works on the same page:** the `setState` + `runAgent` language snippet, `set_language` updating `agent.state.language`, and the `long_running_task` snapshots.
 
 ## Minor notes
 
@@ -27,6 +32,7 @@ None confirmed yet.
 - **#16** Open, close, and feedback: `<CopilotSidebar defaultOpen={false} />` does not stay closed: the sidebar renders closed, then opens itself about 1 s after load (two probes, `@copilotkit/react-core` 1.93.0). The page's controlled `open` / `onOpenChange` keeps it closed, and the open/close buttons and thumbs feedback work.
 - **#17** JSON Render / Hashbrown: "Not available for AG2 yet"; the frontend excerpts are framework-neutral and work, but `catalog.ts`, `registry.tsx`, `parseSpec`, `HashBrownDashboard`, the UI kit and an AG2 agent are never shown (all `ADDED:`; the agents are quickstart-pattern AG2 agents prompted for the documented output).
 - **#18** Reasoning Messages: "Not available for AG2 yet", and no AG2 agent is shown; the frontend snippets work with a quickstart-pattern AG2 agent given the page's own hint `reasoning: { effort: "high", summary: "auto" }` (`ADDED:`; AG2 sends the summary in one piece, so the label reads "Thought for a few seconds"). The default sample and the "Fully Custom" `ReasoningBlock` code are never shown; Custom Content has no imports; Custom Header spreads the documented `elapsedSeconds` onto `<button>` (React unknown-prop warning).
+- **#20** Shared State: `long_running_task` is never added to an agent's `tools`; the `page.tsx` excerpts use `Preferences`, `RWAgentState`, `notes`, `newLanguage` and `NotesCardProps`, and `notes-card.tsx` uses `Card` / `Button`, without defining or importing them (`ADDED:`).
 
 ## Build-only
 

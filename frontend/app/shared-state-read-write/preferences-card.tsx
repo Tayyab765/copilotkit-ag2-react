@@ -1,4 +1,4 @@
-"use client";
+"use client"; // ADDED: whole file. The doc calls handlePreferencesChange but never shows a form that does.
 
 import React from "react";
 import {
@@ -16,7 +16,6 @@ import { Input, Label, Select } from "./_components/input";
 export interface Preferences {
   name: string;
   tone: "formal" | "casual" | "playful";
-  language: string;
   interests: string[];
 }
 
@@ -86,7 +85,7 @@ export function PreferencesCard({ value, onChange }: PreferencesCardProps) {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
           <div className="space-y-1.5">
             <Label htmlFor="pref-tone">Tone</Label>
             <Select
@@ -100,22 +99,6 @@ export function PreferencesCard({ value, onChange }: PreferencesCardProps) {
               <option value="formal">Formal</option>
               <option value="casual">Casual</option>
               <option value="playful">Playful</option>
-            </Select>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="pref-language">Language</Label>
-            <Select
-              id="pref-language"
-              data-testid="pref-language"
-              value={value.language}
-              onChange={(e) => set("language", e.target.value)}
-            >
-              <option>English</option>
-              <option>Spanish</option>
-              <option>French</option>
-              <option>German</option>
-              <option>Japanese</option>
             </Select>
           </div>
         </div>
